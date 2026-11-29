@@ -62,7 +62,12 @@ def verify_totp(secret: str, code: str, *, valid_window: int = 1) -> bool:
     normalized = (code or "").strip().replace(" ", "")
     if not normalized.isdigit() or len(normalized) != 6:
         return False
-    return bool(pyotp.TOTP(secret).verify(normalized, valid_window=valid_window))
+    try:
+        return bool(pyotp.TOTP(secret).verify(normalized, valid_window=valid_window))
+    except (ValueError, TypeError):
+        # pyotp>=2.12 raises on undersized/malformed secrets; fail closed
+        # instead of surfacing a 500 on the auth endpoint.
+        return False
 
 
 def generate_recovery_codes() -> tuple[list[str], list[str]]:
