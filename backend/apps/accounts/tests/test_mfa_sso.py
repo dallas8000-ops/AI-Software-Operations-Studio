@@ -1,5 +1,7 @@
 from unittest.mock import patch
 
+import pyotp
+
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from rest_framework.test import APIClient
@@ -36,7 +38,7 @@ class MfaLoginFlowTests(TestCase):
         self.assertNotIn("mfa_required", res.data)
 
     def test_login_with_mfa_requires_second_step(self):
-        secret = "JBSWY3DPEHPK3PXP"
+        secret = pyotp.random_base32()
         self.user.mfa_secret_encrypted = encrypt_mfa_secret(self.user.pk, secret)
         self.user.mfa_enabled = True
         self.user.save()
@@ -84,11 +86,15 @@ class MfaLoginFlowTests(TestCase):
 
 class MfaUnitTests(TestCase):
     def test_verify_totp_accepts_valid_code(self):
-        secret = "JBSWY3DPEHPK3PXP"
+        secret = pyotp.random_base32()
         import pyotp
 
         code = pyotp.TOTP(secret).now()
         self.assertTrue(verify_totp(secret, code))
+
+    def test_verify_totp_rejects_undersized_secret_without_raising(self):
+        # 80-bit secret: pyotp>=2.12 raises ValueError; verify_totp must fail closed.
+        self.assertFalse(verify_totp("JBSWY3DPEHPK3PXP", "123456"))
 
     def test_recovery_codes_hash_unique(self):
         plain, hashed = generate_recovery_codes()
