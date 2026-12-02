@@ -264,6 +264,19 @@ class DeepObservationTests(TestCase):
         result = {"readiness": {"checks": [{"id": "database", "status": "fail", "message": "x"}]}, "railway": {}}
         self.assertEqual(self.run_with(result)[0].proposed_action, "")
 
+    def test_the_run_record_is_created_for_the_project_owner(self):
+        """Regression: the unmocked run_cloud_setup stores a PipelineRun, which needs a started_by user."""
+        from apps.runs.models import PipelineRun
+
+        outcome = {"checks": [{"id": "database", "name": "Database", "status": "pass", "message": "ok"}], "imported": [], "railway": {}}
+        with patch("apps.deploy.cloud_setup.verify_project", return_value=outcome), patch(
+            "apps.deploy.cloud_setup._auto_repair", return_value=[]
+        ):
+            observations = sweep.deep_observations(self.project, catalog_by_slug("kistie-store"))
+        self.assertEqual([o.check_id for o in observations], ["database"])
+        run = PipelineRun.objects.get(project=self.project)
+        self.assertEqual(run.started_by, self.owner)
+
     def test_failed_run_is_reported(self):
         observations = self.run_with({}, error="railway timeout")
         self.assertEqual(observations[0].check_id, "cloud_setup")
