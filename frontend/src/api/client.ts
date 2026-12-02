@@ -266,6 +266,39 @@ export const operationsApi = {
   report: () => apiFetch<OperationsReport>("/studio/operations-report/"),
 };
 
+export interface SweepFinding {
+  id: string;
+  appSlug: string;
+  appName: string;
+  checkId: string;
+  severity: "warn" | "fail";
+  status: "open" | "needs_approval" | "resolved" | "dismissed";
+  message: string;
+  proposedAction: string;
+  repairLog: Array<{ at?: string; ok?: boolean; detail?: string; repairs?: Array<{ repair: string; ok: boolean }> }>;
+  firstSeen: string;
+  lastSeen: string;
+  occurrences: number;
+  resolvedAt: string | null;
+}
+
+export interface SweepFindings {
+  active: SweepFinding[];
+  recentlyResolved: SweepFinding[];
+}
+
+export const sweepApi = {
+  findings: () => apiFetch<SweepFindings>("/portfolio-sweep/findings/"),
+  run: (step: "plan" | "discover" | "app" | "deep", slug?: string) =>
+    apiFetch<Record<string, unknown>>("/portfolio-sweep/run/", {
+      method: "POST",
+      body: JSON.stringify({ step, slug }),
+    }),
+  approve: (id: string) =>
+    apiFetch<{ ok: boolean; detail: string }>(`/portfolio-sweep/findings/${id}/approve/`, { method: "POST" }),
+  dismiss: (id: string) => apiFetch<unknown>(`/portfolio-sweep/findings/${id}/dismiss/`, { method: "POST" }),
+};
+
 export interface QualitySummary {
   connected: boolean;
   status: "ready" | "unavailable";

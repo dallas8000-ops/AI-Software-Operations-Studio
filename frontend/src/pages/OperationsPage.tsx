@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import { operationsApi, type OperationsReport } from "../api/client";
 import ScoreRing from "../components/ScoreRing";
+import SweepPanel from "../components/SweepPanel";
 
 export default function OperationsPage() {
   const [report, setReport] = useState<OperationsReport | null>(null);
@@ -44,6 +45,8 @@ export default function OperationsPage() {
 
       {error && <div className="alert alert-error" role="alert">{error}</div>}
       {loading && !report && <section className="card"><p className="muted">Building operations report…</p></section>}
+
+      <SweepPanel />
 
       {report && (
         <>

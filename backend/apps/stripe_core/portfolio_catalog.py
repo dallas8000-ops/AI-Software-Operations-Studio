@@ -50,6 +50,8 @@ HUB_WEBHOOK_PATH = "/api/v1/billing/webhook/"
 # Mirror FrontlineDigital DevCollective/frontend/src/data/portfolioLiveUrls.ts (portfolio Live demo buttons).
 PORTFOLIO_LIVE_URLS: dict[str, str] = {
     "automationCenter": f"{HUB_WEB_URL}/login",
+    "operationsStudio": HUB_WEB_URL,
+    "aiMemoryEngine": "https://ai-memory-engine-production.up.railway.app",
     "eastbridge": "https://eastbridge-ops-production.up.railway.app",
     "agripayLogistics": "https://agripay-api-production.up.railway.app/demo",
     "eliteFintech": "https://elite-fintech-web-production.up.railway.app/demo",
@@ -66,6 +68,7 @@ PORTFOLIO_LIVE_URLS: dict[str, str] = {
 # portfolioLiveUrls key → hub catalog projectSlug (when applicable).
 PORTFOLIO_LIVE_URL_SLUGS: dict[str, str] = {
     "automationCenter": "stripe-installer",
+    "aiMemoryEngine": "ai-memory-engine",
     "eastbridge": "eastbridge-ops",
     "agripayLogistics": "agripay-logistics-ai",
     "eliteFintech": "elite-fintech-systems",
@@ -87,6 +90,7 @@ STRIPE_EXEMPT_SLUGS: frozenset[str] = frozenset(
     {
         "kistie-store",
         "eastbridge-ops",  # takes no payments; Stripe is only its deploy hub
+        "ai-memory-engine",  # Stripe scaffold exists but no payment routes are wired
     }
 )
 
@@ -200,6 +204,15 @@ PORTFOLIO_CATALOG: list[CatalogEntry] = [
         "projectSlug": "digital-sales-automation-center",
         "stripeExempt": True,
         "notes": "Portfolio app — no Stripe billing",
+    },
+    {
+        "id": "ai-memory-engine",
+        "name": "AI Memory Engine",
+        "productionUrl": "https://ai-memory-engine-production.up.railway.app",
+        "healthPath": "/health",
+        "projectSlug": "ai-memory-engine",
+        "stripeExempt": True,
+        "notes": "FastAPI semantic-memory API — Stripe scaffold only, no payment routes live",
     },
     {
         "id": "frontlinedigital",
