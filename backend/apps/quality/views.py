@@ -10,6 +10,7 @@ from apps.vault.models import ProjectVault, VaultSecret
 
 from .client import SpecwrightUnavailable, fetch_dashboard, fetch_project_health
 from .models import QualityProjectLink
+from .studio_quality import studio_project_quality, studio_quality_summary
 
 
 class QualityLinkSerializer(serializers.Serializer):
@@ -23,8 +24,9 @@ class QualitySummaryView(APIView):
     def get(self, request):
         try:
             dashboard = fetch_dashboard()
-        except SpecwrightUnavailable as exc:
-            return Response({"connected": False, "status": "unavailable", "message": str(exc)})
+        except SpecwrightUnavailable:
+            owned = projects_for_user(request.user).distinct().filter(archived_at__isnull=True).order_by("name")
+            return Response(studio_quality_summary(owned))
 
         summary = dashboard["summary"]
         return Response(
@@ -149,11 +151,11 @@ class ProjectQualityHealthView(ProjectOwnedMixin, APIView):
         project = self.get_project(project_slug, min_role="viewer")
         link = QualityProjectLink.objects.filter(project=project).first()
         if not link:
-            return Response({"linked": False, "connected": False, "status": "not_linked"})
+            return Response(studio_project_quality(project))
         try:
             health = fetch_project_health(link.specwright_project_id)
-        except SpecwrightUnavailable as exc:
-            return Response({"linked": True, "connected": False, "status": "unavailable", "message": str(exc)})
+        except SpecwrightUnavailable:
+            return Response(studio_project_quality(project))
 
         score = health.get("score") or {}
         breakdown = score.get("breakdown") or {}

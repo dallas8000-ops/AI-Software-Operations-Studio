@@ -16,10 +16,11 @@ class QualitySummaryTests(APITestCase):
 
     # Also drop the SQLite source: debug settings auto-detect a sibling Specwright checkout.
     @override_settings(SPECWRIGHT_API_URL="", SPECWRIGHT_SQLITE_PATH="")
-    def test_disconnected_adapter_degrades_safely(self):
+    def test_without_specwright_the_studio_reports_its_own_quality_evidence(self):
         response = self.client.get("/api/v1/quality/summary/", secure=True)
         self.assertEqual(response.status_code, 200)
-        self.assertFalse(response.data["connected"])
+        self.assertEqual(response.data["source"], "studio")
+        self.assertTrue(response.data["connected"])
 
     @patch("apps.quality.views.fetch_dashboard")
     def test_normalizes_specwright_dashboard(self, fetch_dashboard):
@@ -66,6 +67,46 @@ class QualityProjectLinkTests(APITestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data["score"], 88)
         self.assertEqual(response.data["gaps"]["tests"], 2)
+
+    def _complete_run(self, score):
+        from django.utils import timezone
+
+        from apps.runs.models import PipelineRun
+
+        PipelineRun.objects.create(
+            project=self.project, started_by=self.user, status="completed", readiness_score=score, completed_at=timezone.now()
+        )
+
+    @override_settings(SPECWRIGHT_API_URL="", SPECWRIGHT_SQLITE_PATH="")
+    def test_unlinked_project_is_scored_from_measured_readiness(self):
+        self._complete_run(100)
+        response = self.client.get(f"/api/v1/projects/{self.project.slug}/quality/health/", secure=True)
+        self.assertEqual(response.data["source"], "studio")
+        self.assertTrue(response.data["connected"])
+        self.assertEqual(response.data["score"], 100)
+        self.assertFalse(response.data["drift"]["detected"])
+
+    @override_settings(SPECWRIGHT_API_URL="", SPECWRIGHT_SQLITE_PATH="")
+    def test_open_sweep_failure_blocks_the_quality_gate(self):
+        from django.utils import timezone
+
+        from apps.stripe_core.models import SweepFinding
+
+        self._complete_run(100)
+        now = timezone.now()
+        SweepFinding.objects.create(
+            app_slug=self.project.slug, app_name="Linked App", check_id="health", severity="fail",
+            status="open", first_seen=now, last_seen=now,
+        )
+        response = self.client.get(f"/api/v1/projects/{self.project.slug}/quality/health/", secure=True)
+        self.assertTrue(response.data["drift"]["detected"])
+        self.assertEqual(response.data["findings"]["fail"], 1)
+
+    @override_settings(SPECWRIGHT_API_URL="", SPECWRIGHT_SQLITE_PATH="")
+    def test_project_without_a_measurement_is_not_reported_ready(self):
+        response = self.client.get(f"/api/v1/projects/{self.project.slug}/quality/health/", secure=True)
+        self.assertFalse(response.data["connected"])
+        self.assertEqual(response.data["source"], "studio")
 
     def test_migration_status_counts_owned_project_data(self):
         from apps.runs.models import PipelineRun, PipelineRunLog
