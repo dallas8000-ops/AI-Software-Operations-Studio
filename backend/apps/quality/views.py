@@ -49,16 +49,21 @@ class MigrationStatusView(APIView):
     permission_classes = (permissions.IsAuthenticated,)
 
     def get(self, request):
-        projects = projects_for_user(request.user).distinct()
+        from apps.deploy.env_push import railway_api_token
+        from apps.stripe_core.portfolio_catalog import is_stripe_exempt_slug
+
+        owned = projects_for_user(request.user).distinct()
+        projects = owned.filter(archived_at__isnull=True)
         project_ids = list(projects.values_list("id", flat=True))
         runs = PipelineRun.objects.filter(project_id__in=project_ids)
         key_rows = VaultSecret.objects.filter(project_id__in=project_ids).values_list("project_id", "key_name")
         keys_by_project = {}
         for project_id, key_name in key_rows:
             keys_by_project.setdefault(project_id, set()).add(key_name)
+        stripe_projects = [p for p in projects if not is_stripe_exempt_slug(p.slug)]
         stripe_ready = sum(
-            {"STRIPE_SECRET_KEY", "STRIPE_PUBLISHABLE_KEY"}.issubset(keys)
-            for keys in keys_by_project.values()
+            {"STRIPE_SECRET_KEY", "STRIPE_PUBLISHABLE_KEY"}.issubset(keys_by_project.get(p.id, set()))
+            for p in stripe_projects
         )
         railway_rows = []
         for project in projects.order_by("name"):
@@ -66,13 +71,15 @@ class MigrationStatusView(APIView):
             railway = (project.scan_data or {}).get("railway") or {}
             project_id = "RAILWAY_PROJECT_ID" in keys or bool(railway.get("projectId"))
             service_id = "RAILWAY_SERVICE_ID" in keys or bool(railway.get("serviceId"))
-            has_token = "RAILWAY_API_TOKEN" in keys
+            has_token = "RAILWAY_API_TOKEN" in keys or bool(railway_api_token(project))
             last_pushed_keys = railway.get("lastPushedKeys") or []
             railway_rows.append(
                 {
                     "slug": project.slug,
                     "name": project.name,
                     "keyNames": sorted(keys),
+                    "stripeExempt": is_stripe_exempt_slug(project.slug),
+                    "syncNeeded": bool(keys),
                     "hasToken": has_token,
                     "hasProjectId": project_id,
                     "hasServiceId": service_id,
@@ -85,6 +92,8 @@ class MigrationStatusView(APIView):
         return Response(
             {
                 "projects": projects.count(),
+                "archivedProjects": owned.filter(archived_at__isnull=False).count(),
+                "stripeProjects": len(stripe_projects),
                 "runs": runs.count(),
                 "logs": PipelineRunLog.objects.filter(run__in=runs).count(),
                 "vaults": ProjectVault.objects.filter(project_id__in=project_ids).count(),

@@ -283,11 +283,11 @@ export default function TransferPage() {
               <span>Railway target ready</span>
             </div>
             <div>
-              <strong>{migration.stripeReadyProjects}/{migration.projects}</strong>
+              <strong>{migration.stripeReadyProjects}/{migration.stripeProjects ?? migration.projects}</strong>
               <span>Stripe key-pair ready</span>
             </div>
             <div>
-              <strong>{migration.railwayProjects.filter((project) => project.syncApplied).length}/{migration.projects}</strong>
+              <strong>{migration.railwayProjects.filter((project) => project.syncApplied || project.syncNeeded === false).length}/{migration.projects}</strong>
               <span>Railway sync applied</span>
             </div>
             <div>
@@ -301,6 +301,7 @@ export default function TransferPage() {
               const missingRailway = missingKeys(keyNames, RAILWAY_ENV_KEYS);
               const missingStripe = missingKeys(keyNames, STRIPE_ENV_KEYS);
               const stripeCoreReady = keyNames.includes("STRIPE_SECRET_KEY") && keyNames.includes("STRIPE_PUBLISHABLE_KEY");
+              const noSyncNeeded = project.syncNeeded === false;
               const syncPlan = syncPlans[project.slug];
               const confirmation = confirmations[project.slug] || "";
               return (
@@ -309,12 +310,12 @@ export default function TransferPage() {
                     <h3>{project.name}</h3>
                     <p className="muted">
                       Railway: {project.ready ? "target mapped" : `missing ${missingRailway.join(", ") || "target mapping"}`} · Stripe:{" "}
-                      {stripeCoreReady ? "key pair present" : `missing ${missingStripe.filter((key) => key !== "STRIPE_WEBHOOK_SECRET").join(", ") || "key pair"}`}
+                      {project.stripeExempt ? "not needed (no Stripe billing)" : stripeCoreReady ? "key pair present" : `missing ${missingStripe.filter((key) => key !== "STRIPE_WEBHOOK_SECRET").join(", ") || "key pair"}`}
                     </p>
                     <p className="muted">
                       External sync:{" "}
-                      <span className={`badge ${project.syncApplied ? "badge-ok" : "badge-warn"}`}>
-                        {project.syncApplied ? "Applied" : "Not applied"}
+                      <span className={`badge ${project.syncApplied || noSyncNeeded ? "badge-ok" : "badge-warn"}`}>
+                        {project.syncApplied ? "Applied" : noSyncNeeded ? "Nothing to sync" : "Not applied"}
                       </span>{" "}
                       {formatSyncTime(project.lastEnvPushAt)}
                     </p>

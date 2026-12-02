@@ -109,6 +109,24 @@ class QualityProjectLinkTests(APITestCase):
         )
         self.assertNotIn("value", response.data["railwayProjects"][0])
 
+    @patch.dict("os.environ", {"RAILWAY_API_TOKEN": "hosted-token"})
+    def test_migration_status_skips_archived_and_exempt_projects(self):
+        from django.utils import timezone
+
+        from apps.projects.models import Project
+
+        Project.objects.create(owner=self.user, name="Old App", archived_at=timezone.now())
+        exempt = Project.objects.create(owner=self.user, name="Marketing", slug="frontlinedigital")
+        response = self.client.get("/api/v1/studio/migration-status/", secure=True)
+        self.assertEqual(response.data["projects"], 2)
+        self.assertEqual(response.data["archivedProjects"], 1)
+        self.assertEqual(response.data["stripeProjects"], 1)
+        rows = {row["slug"]: row for row in response.data["railwayProjects"]}
+        self.assertNotIn("old-app", rows)
+        self.assertTrue(rows[exempt.slug]["stripeExempt"])
+        self.assertFalse(rows[exempt.slug]["syncNeeded"])
+        self.assertTrue(rows[exempt.slug]["hasToken"])
+
 
 class SpecwrightSqliteFallbackTests(APITestCase):
     def test_reads_dashboard_and_project_health_without_fastapi(self):

@@ -108,7 +108,7 @@ export default function GuidePage() {
       </section>
 
       {migration && <section className="migration-summary" aria-label="Migrated data summary">
-        <div><strong>{migration.projects}</strong><span>projects</span></div><div><strong>{migration.runs}</strong><span>pipeline runs</span></div><div><strong>{migration.logs}</strong><span>run logs</span></div><div><strong>{migration.secrets}</strong><span>encrypted secrets</span></div><div><strong>{migration.stripeReadyProjects}/{migration.projects}</strong><span>Stripe-key ready</span></div><div><strong>{migration.railwayReadyProjects}/{migration.projects}</strong><span>Railway target ready</span></div><div><strong>{migration.qualityLinks}</strong><span>quality links</span></div>
+        <div><strong>{migration.projects}</strong><span>projects</span></div><div><strong>{migration.runs}</strong><span>pipeline runs</span></div><div><strong>{migration.logs}</strong><span>run logs</span></div><div><strong>{migration.secrets}</strong><span>encrypted secrets</span></div><div><strong>{migration.stripeReadyProjects}/{migration.stripeProjects ?? migration.projects}</strong><span>Stripe-key ready</span></div><div><strong>{migration.railwayReadyProjects}/{migration.projects}</strong><span>Railway target ready</span></div><div><strong>{migration.qualityLinks}</strong><span>quality links</span></div>
       </section>}
 
       {migration && <section className="card" aria-labelledby="railway-readiness">

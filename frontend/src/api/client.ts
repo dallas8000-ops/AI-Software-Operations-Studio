@@ -359,6 +359,8 @@ export interface QualityProjectLink {
 
 export interface MigrationStatus {
   projects: number;
+  archivedProjects?: number;
+  stripeProjects?: number;
   runs: number;
   logs: number;
   vaults: number;
@@ -369,6 +371,8 @@ export interface MigrationStatus {
     slug: string;
     name: string;
     keyNames?: string[];
+    stripeExempt?: boolean;
+    syncNeeded?: boolean;
     hasToken: boolean;
     hasProjectId: boolean;
     hasServiceId: boolean;
