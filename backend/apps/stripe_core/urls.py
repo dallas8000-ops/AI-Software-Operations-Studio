@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from apps.stripe_core import views
+from apps.stripe_core import views, views_sweep
 
 app_name = "stripe_core"
 
@@ -24,4 +24,8 @@ urlpatterns = [
     path("admin/health-monitor-all/", views.all_projects_health_monitor, name="all-projects-health-monitor"),
     path("admin/global-optimization/", views.global_optimization, name="global-optimization"),
     path("admin/anomaly-detection-all/", views.all_projects_anomaly_detection, name="all-projects-anomaly-detection"),
+    path("portfolio-sweep/findings/", views_sweep.sweep_findings, name="sweep-findings"),
+    path("portfolio-sweep/findings/<uuid:finding_id>/approve/", views_sweep.sweep_finding_approve, name="sweep-finding-approve"),
+    path("portfolio-sweep/findings/<uuid:finding_id>/dismiss/", views_sweep.sweep_finding_dismiss, name="sweep-finding-dismiss"),
+    path("portfolio-sweep/run/", views_sweep.sweep_run, name="sweep-run"),
 ]
