@@ -141,7 +141,7 @@ def _probe_health(app: PortfolioApp) -> EndpointProbe | None:
 def _account_summary(secret_key: str) -> dict[str, Any]:
     stripe.api_key = secret_key
     account = stripe.Account.retrieve()
-    mode = "live" if secret_key.startswith("sk_live_") else "test"
+    mode = "live" if secret_key.startswith(("sk_live_", "rk_live_")) else "test"
     return {
         "accountId": account.id,
         "mode": mode,
