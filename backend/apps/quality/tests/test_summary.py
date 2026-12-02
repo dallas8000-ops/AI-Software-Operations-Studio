@@ -14,7 +14,8 @@ class QualitySummaryTests(APITestCase):
         user = get_user_model().objects.create_user(email="quality@example.com", password="test-pass-123")
         self.client.force_authenticate(user)
 
-    @override_settings(SPECWRIGHT_API_URL="")
+    # Also drop the SQLite source: debug settings auto-detect a sibling Specwright checkout.
+    @override_settings(SPECWRIGHT_API_URL="", SPECWRIGHT_SQLITE_PATH="")
     def test_disconnected_adapter_degrades_safely(self):
         response = self.client.get("/api/v1/quality/summary/", secure=True)
         self.assertEqual(response.status_code, 200)

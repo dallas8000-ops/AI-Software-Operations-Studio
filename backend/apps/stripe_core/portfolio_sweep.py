@@ -167,7 +167,7 @@ def deep_observations(project: Project, entry: CatalogEntry) -> list[Observation
 
     slug = str(entry.get("projectSlug") or project.slug)
     name = str(entry.get("name") or project.name)
-    run = run_cloud_setup(project)
+    run = run_cloud_setup(project, user=project.owner)  # the run record requires a user
     result = run.result or {}
     if run.error_message:
         return [Observation(slug, name, "cloud_setup", False, f"Readiness run failed: {run.error_message}")]
