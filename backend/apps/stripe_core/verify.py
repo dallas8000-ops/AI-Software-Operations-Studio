@@ -64,8 +64,8 @@ def verify_stripe_keys(secret_key: str | None, publishable_key: str | None) -> V
         result.secret_key.message = "STRIPE_SECRET_KEY missing from vault"
         return result
 
-    if not re.match(r"^sk_(test|live)_", secret_key):
-        result.secret_key.message = "Invalid secret key format (expected sk_test_ or sk_live_)"
+    if not re.match(r"^(sk|rk)_(test|live)_", secret_key):
+        result.secret_key.message = "Invalid secret key format (expected sk_test_, sk_live_, rk_test_ or rk_live_)"
         return result
 
     try:

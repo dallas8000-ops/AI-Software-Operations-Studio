@@ -70,14 +70,14 @@ def _key_format(key: str, value: str | None) -> tuple[bool, str]:
     if not text:
         return False, "missing"
     if key == "STRIPE_SECRET_KEY":
-        if text.startswith("sk_"):
+        if text.startswith(("sk_", "rk_")):
             return True, "sk_ok"
-        return False, "expected sk_ prefix"
+        return False, "expected sk_ or rk_ prefix"
     if key in ("STRIPE_WEBHOOK_SECRET", "SAAS_STRIPE_WEBHOOK_SECRET"):
         if text.startswith("whsec_"):
             return True, "whsec_ok"
-        if text.startswith("sk_"):
-            return False, "wrong type — sk_ in webhook secret slot"
+        if text.startswith(("sk_", "rk_")):
+            return False, "wrong type — sk_/rk_ key in webhook secret slot"
         return False, "expected whsec_ prefix"
     if key == "STRIPE_PUBLISHABLE_KEY":
         if text.startswith("pk_"):
@@ -531,7 +531,7 @@ def audit_project_secret_placement(
                         "Treat vault + Railway as source of truth; update or remove stale .env values",
                     )
                 )
-            if local_wh and local_wh.startswith("sk_"):
+            if local_wh and local_wh.startswith(("sk_", "rk_")):
                 issues.append(
                     PlacementIssue(
                         "error",

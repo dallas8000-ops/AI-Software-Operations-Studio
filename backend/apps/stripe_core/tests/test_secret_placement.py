@@ -9,6 +9,14 @@ class SecretPlacementHelpersTests(TestCase):
         self.assertFalse(ok)
         self.assertIn("sk_", msg)
 
+    def test_key_format_secret_accepts_restricted_key(self):
+        ok, _ = _key_format("STRIPE_SECRET_KEY", "rk_live_abc")
+        self.assertTrue(ok)
+
+    def test_key_format_webhook_rejects_restricted_key(self):
+        ok, _ = _key_format("STRIPE_WEBHOOK_SECRET", "rk_live_abc")
+        self.assertFalse(ok)
+
     def test_key_format_webhook_accepts_whsec(self):
         ok, msg = _key_format("STRIPE_WEBHOOK_SECRET", "whsec_test123456789")
         self.assertTrue(ok)
