@@ -63,47 +63,41 @@ def _catalog_production_host(project: Project) -> str:
     return (urlparse(str(catalog.get("productionUrl") or "")).hostname or "").lower()
 
 
+_PROJECT_DOMAIN_FIELDS = """
+  id
+  name
+  services { edges { node {
+    id
+    name
+    serviceInstances { edges { node { domains { serviceDomains { domain } customDomains { domain } } } } }
+  } } }
+"""
+
+
+def _project_edges(token: str, fields: str) -> list[dict[str, Any]]:
+    """Project edges for any token type.
+
+    A workspace token lists its projects at the root; an account token returns nothing there and
+    exposes them through its workspaces instead.
+    """
+    data = _railway_gql(token, "query { projects { edges { node { %s } } } }" % fields)
+    edges = list((data.get("projects") or {}).get("edges") or [])
+    if edges:
+        return edges
+    try:
+        data = _railway_gql(token, "query { me { workspaces { projects { edges { node { %s } } } } } }" % fields)
+    except RuntimeError:  # e.g. a workspace token, which has no account to read
+        return []
+    found: list[dict[str, Any]] = []
+    for workspace in (data.get("me") or {}).get("workspaces") or []:
+        found.extend(((workspace or {}).get("projects") or {}).get("edges") or [])
+    return found
+
+
 def _list_railway_projects_with_domains(token: str) -> list[dict[str, Any]]:
     """Projects with services and public domains — for matching portfolio production URLs."""
-    data = _railway_gql(
-        token,
-        """
-        query {
-          projects {
-            edges {
-              node {
-                id
-                name
-                services {
-                  edges {
-                    node {
-                      id
-                      name
-                      serviceInstances {
-                        edges {
-                          node {
-                            domains {
-                              serviceDomains {
-                                domain
-                              }
-                              customDomains {
-                                domain
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-        """,
-    )
     rows: list[dict[str, Any]] = []
-    for edge in (data.get("projects") or {}).get("edges", []):
+    for edge in _project_edges(token, _PROJECT_DOMAIN_FIELDS):
         node = edge.get("node") or {}
         project_id = str(node.get("id") or "").strip()
         if not project_id:
@@ -200,9 +194,8 @@ def resolve_railway_service_by_host(token: str, target_host: str) -> tuple[str |
 
 
 def _list_railway_projects(token: str) -> list[dict[str, str]]:
-    data = _railway_gql(token, "query { projects { edges { node { id name } } } }")
     projects: list[dict[str, str]] = []
-    for edge in (data.get("projects") or {}).get("edges", []):
+    for edge in _project_edges(token, "id name"):
         node = edge.get("node") or {}
         project_id = str(node.get("id") or "").strip()
         name = str(node.get("name") or "").strip()
