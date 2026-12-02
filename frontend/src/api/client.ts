@@ -299,6 +299,29 @@ export const sweepApi = {
   dismiss: (id: string) => apiFetch<unknown>(`/portfolio-sweep/findings/${id}/dismiss/`, { method: "POST" }),
 };
 
+export interface StripeKeyResult {
+  dryRun: boolean;
+  updated: number;
+  needAttention: string[];
+  stillExpired: string[];
+  results: Array<{
+    project: string;
+    vault: boolean;
+    railwayVariables: string[];
+    redeployed: boolean;
+    stillExpired: string[];
+    error: string;
+  }>;
+}
+
+export const stripeKeyApi = {
+  rotate: (newKey: string, saasKey: string, dryRun: boolean) =>
+    apiFetch<StripeKeyResult>("/stripe-key/rotate/", {
+      method: "POST",
+      body: JSON.stringify({ newKey, saasKey: saasKey || undefined, dryRun }),
+    }),
+};
+
 export interface QualitySummary {
   connected: boolean;
   status: "ready" | "unavailable";

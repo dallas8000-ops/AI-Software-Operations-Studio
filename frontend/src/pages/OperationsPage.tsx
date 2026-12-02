@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import { operationsApi, type OperationsReport } from "../api/client";
 import ScoreRing from "../components/ScoreRing";
+import StripeKeyPanel from "../components/StripeKeyPanel";
 import SweepPanel from "../components/SweepPanel";
 
 export default function OperationsPage() {
@@ -47,6 +48,7 @@ export default function OperationsPage() {
       {loading && !report && <section className="card"><p className="muted">Building operations report…</p></section>}
 
       <SweepPanel />
+      <StripeKeyPanel />
 
       {report && (
         <>

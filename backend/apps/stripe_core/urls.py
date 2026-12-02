@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from apps.stripe_core import views, views_sweep
+from apps.stripe_core import views, views_stripe_key, views_sweep
 
 app_name = "stripe_core"
 
@@ -28,4 +28,5 @@ urlpatterns = [
     path("portfolio-sweep/findings/<uuid:finding_id>/approve/", views_sweep.sweep_finding_approve, name="sweep-finding-approve"),
     path("portfolio-sweep/findings/<uuid:finding_id>/dismiss/", views_sweep.sweep_finding_dismiss, name="sweep-finding-dismiss"),
     path("portfolio-sweep/run/", views_sweep.sweep_run, name="sweep-run"),
+    path("stripe-key/rotate/", views_stripe_key.rotate_key, name="stripe-key-rotate"),
 ]
