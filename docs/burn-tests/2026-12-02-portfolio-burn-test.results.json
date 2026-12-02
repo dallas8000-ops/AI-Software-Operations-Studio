@@ -1,0 +1,985 @@
+{
+  "startedAt": "2026-12-02 18:07 UTC",
+  "results": [
+    {
+      "app": "eastbridge-ops",
+      "test": "dns",
+      "status": "PASS",
+      "detail": "eastbridge-ops-production.up.railway.app -> 153.52.255.68 (doh-fallback)",
+      "ms": null
+    },
+    {
+      "app": "eastbridge-ops",
+      "test": "tls",
+      "status": "PASS",
+      "detail": "valid, 83 days left",
+      "ms": null
+    },
+    {
+      "app": "eastbridge-ops",
+      "test": "http->https",
+      "status": "PASS",
+      "detail": "status 301",
+      "ms": null
+    },
+    {
+      "app": "eastbridge-ops",
+      "test": "health",
+      "status": "PASS",
+      "detail": "HTTP 200, '{\"status\":\"ok\",\"database\":\"ok\"}'",
+      "ms": 906
+    },
+    {
+      "app": "eastbridge-ops",
+      "test": "landing page",
+      "status": "PASS",
+      "detail": "'EastBridge Ops Intelligence'",
+      "ms": 1250
+    },
+    {
+      "app": "eastbridge-ops",
+      "test": "unknown path -> 404",
+      "status": "PASS",
+      "detail": "HTTP 200, no stack trace",
+      "ms": null
+    },
+    {
+      "app": "eastbridge-ops",
+      "test": "webhook rejects unsigned",
+      "status": "SKIP",
+      "detail": "app takes no Stripe webhooks",
+      "ms": null
+    },
+    {
+      "app": "eastbridge-ops",
+      "test": "load 30x10",
+      "status": "PASS",
+      "detail": "ok 30/30, p50 657ms, p95 922ms",
+      "ms": null
+    },
+    {
+      "app": "eastbridge-ops",
+      "test": "stability x6",
+      "status": "PASS",
+      "detail": "6/6 healthy",
+      "ms": null
+    },
+    {
+      "app": "eastbridge-ops",
+      "test": "security headers (advisory)",
+      "status": "WARN",
+      "detail": "missing strict-transport-security",
+      "ms": null
+    },
+    {
+      "app": "stripe-installer",
+      "test": "dns",
+      "status": "PASS",
+      "detail": "stripe-installer.gilliomfrontlinedigital.com -> 153.52.255.65 (system)",
+      "ms": null
+    },
+    {
+      "app": "stripe-installer",
+      "test": "tls",
+      "status": "PASS",
+      "detail": "valid, 47 days left",
+      "ms": null
+    },
+    {
+      "app": "stripe-installer",
+      "test": "http->https",
+      "status": "PASS",
+      "detail": "status 301",
+      "ms": null
+    },
+    {
+      "app": "stripe-installer",
+      "test": "health",
+      "status": "PASS",
+      "detail": "HTTP 200, '{\"status\": \"ok\", \"version\": \"1.0.0\", \"apiRevision\": \"2026-06'",
+      "ms": 657
+    },
+    {
+      "app": "stripe-installer",
+      "test": "landing page",
+      "status": "PASS",
+      "detail": "'AI Software Operations Studio'",
+      "ms": 890
+    },
+    {
+      "app": "stripe-installer",
+      "test": "unknown path -> 404",
+      "status": "PASS",
+      "detail": "HTTP 200, no stack trace",
+      "ms": null
+    },
+    {
+      "app": "stripe-installer",
+      "test": "webhook rejects unsigned",
+      "status": "PASS",
+      "detail": "HTTP 400 (signature required)",
+      "ms": 1640
+    },
+    {
+      "app": "stripe-installer",
+      "test": "load 30x10",
+      "status": "PASS",
+      "detail": "ok 30/30, p50 688ms, p95 985ms",
+      "ms": null
+    },
+    {
+      "app": "stripe-installer",
+      "test": "stability x6",
+      "status": "PASS",
+      "detail": "6/6 healthy",
+      "ms": null
+    },
+    {
+      "app": "stripe-installer",
+      "test": "security headers (advisory)",
+      "status": "PASS",
+      "detail": "HSTS + nosniff present",
+      "ms": null
+    },
+    {
+      "app": "elite-fintech-systems",
+      "test": "dns",
+      "status": "PASS",
+      "detail": "elite-fintech-api-production.up.railway.app -> 153.52.255.41 (doh-fallback)",
+      "ms": null
+    },
+    {
+      "app": "elite-fintech-systems",
+      "test": "tls",
+      "status": "PASS",
+      "detail": "valid, 83 days left",
+      "ms": null
+    },
+    {
+      "app": "elite-fintech-systems",
+      "test": "http->https",
+      "status": "PASS",
+      "detail": "status 301",
+      "ms": null
+    },
+    {
+      "app": "elite-fintech-systems",
+      "test": "health",
+      "status": "PASS",
+      "detail": "HTTP 200, '{\"status\": \"ok\", \"service\": \"elite-fintech-api\", \"version\":'",
+      "ms": 1015
+    },
+    {
+      "app": "elite-fintech-systems",
+      "test": "landing page",
+      "status": "PASS",
+      "detail": "'Elite Fintech Systems \u2014 East Africa Billing Platform'",
+      "ms": 1875
+    },
+    {
+      "app": "elite-fintech-systems",
+      "test": "unknown path -> 404",
+      "status": "PASS",
+      "detail": "HTTP 404, no stack trace",
+      "ms": null
+    },
+    {
+      "app": "elite-fintech-systems",
+      "test": "webhook rejects unsigned",
+      "status": "PASS",
+      "detail": "HTTP 400 (signature required)",
+      "ms": 718
+    },
+    {
+      "app": "elite-fintech-systems",
+      "test": "load 30x10",
+      "status": "PASS",
+      "detail": "ok 30/30, p50 1000ms, p95 1344ms",
+      "ms": null
+    },
+    {
+      "app": "elite-fintech-systems",
+      "test": "stability x6",
+      "status": "PASS",
+      "detail": "6/6 healthy",
+      "ms": null
+    },
+    {
+      "app": "elite-fintech-systems",
+      "test": "security headers (advisory)",
+      "status": "WARN",
+      "detail": "missing strict-transport-security, x-content-type-options",
+      "ms": null
+    },
+    {
+      "app": "agripay-logistics-ai",
+      "test": "dns",
+      "status": "PASS",
+      "detail": "agripay-api-production.up.railway.app -> 153.52.255.84 (doh-fallback)",
+      "ms": null
+    },
+    {
+      "app": "agripay-logistics-ai",
+      "test": "tls",
+      "status": "PASS",
+      "detail": "valid, 83 days left",
+      "ms": null
+    },
+    {
+      "app": "agripay-logistics-ai",
+      "test": "http->https",
+      "status": "PASS",
+      "detail": "status 301",
+      "ms": null
+    },
+    {
+      "app": "agripay-logistics-ai",
+      "test": "health",
+      "status": "PASS",
+      "detail": "HTTP 200, '{\"status\": \"ok\", \"database\": \"connected\", \"service\": \"agripa'",
+      "ms": 1360
+    },
+    {
+      "app": "agripay-logistics-ai",
+      "test": "landing page",
+      "status": "PASS",
+      "detail": "'AgriPay Logistics AI'",
+      "ms": 812
+    },
+    {
+      "app": "agripay-logistics-ai",
+      "test": "unknown path -> 404",
+      "status": "PASS",
+      "detail": "HTTP 200, no stack trace",
+      "ms": null
+    },
+    {
+      "app": "agripay-logistics-ai",
+      "test": "webhook rejects unsigned",
+      "status": "PASS",
+      "detail": "HTTP 400 (signature required)",
+      "ms": 1734
+    },
+    {
+      "app": "agripay-logistics-ai",
+      "test": "load 30x10",
+      "status": "PASS",
+      "detail": "ok 30/30, p50 844ms, p95 1469ms",
+      "ms": null
+    },
+    {
+      "app": "agripay-logistics-ai",
+      "test": "stability x6",
+      "status": "PASS",
+      "detail": "6/6 healthy",
+      "ms": null
+    },
+    {
+      "app": "agripay-logistics-ai",
+      "test": "security headers (advisory)",
+      "status": "PASS",
+      "detail": "HSTS + nosniff present",
+      "ms": null
+    },
+    {
+      "app": "kistie-store",
+      "test": "dns",
+      "status": "PASS",
+      "detail": "kistie-store-production.up.railway.app -> 153.52.255.61 (doh-fallback)",
+      "ms": null
+    },
+    {
+      "app": "kistie-store",
+      "test": "tls",
+      "status": "PASS",
+      "detail": "valid, 83 days left",
+      "ms": null
+    },
+    {
+      "app": "kistie-store",
+      "test": "http->https",
+      "status": "PASS",
+      "detail": "status 301",
+      "ms": null
+    },
+    {
+      "app": "kistie-store",
+      "test": "health",
+      "status": "PASS",
+      "detail": "HTTP 200, 'ok'",
+      "ms": 890
+    },
+    {
+      "app": "kistie-store",
+      "test": "landing page",
+      "status": "PASS",
+      "detail": "'Shop | Kistie Store'",
+      "ms": 2938
+    },
+    {
+      "app": "kistie-store",
+      "test": "unknown path -> 404",
+      "status": "PASS",
+      "detail": "HTTP 404, no stack trace",
+      "ms": null
+    },
+    {
+      "app": "kistie-store",
+      "test": "webhook rejects unsigned",
+      "status": "SKIP",
+      "detail": "app takes no Stripe webhooks",
+      "ms": null
+    },
+    {
+      "app": "kistie-store",
+      "test": "load 30x10",
+      "status": "PASS",
+      "detail": "ok 30/30, p50 868ms, p95 1172ms",
+      "ms": null
+    },
+    {
+      "app": "kistie-store",
+      "test": "stability x6",
+      "status": "PASS",
+      "detail": "6/6 healthy",
+      "ms": null
+    },
+    {
+      "app": "kistie-store",
+      "test": "security headers (advisory)",
+      "status": "WARN",
+      "detail": "missing strict-transport-security",
+      "ms": null
+    },
+    {
+      "app": "righand",
+      "test": "dns",
+      "status": "PASS",
+      "detail": "righand-production.up.railway.app -> 153.52.255.59 (doh-fallback)",
+      "ms": null
+    },
+    {
+      "app": "righand",
+      "test": "tls",
+      "status": "PASS",
+      "detail": "valid, 83 days left",
+      "ms": null
+    },
+    {
+      "app": "righand",
+      "test": "http->https",
+      "status": "PASS",
+      "detail": "status 301",
+      "ms": null
+    },
+    {
+      "app": "righand",
+      "test": "health",
+      "status": "PASS",
+      "detail": "HTTP 200, '{\"status\": \"healthy\", \"service\": \"RigHand AI Backend\", \"vers'",
+      "ms": 953
+    },
+    {
+      "app": "righand",
+      "test": "landing page",
+      "status": "PASS",
+      "detail": "'RigHand AI | Fleet Operations &amp; Transport Compliance'",
+      "ms": 687
+    },
+    {
+      "app": "righand",
+      "test": "unknown path -> 404",
+      "status": "PASS",
+      "detail": "HTTP 200, no stack trace",
+      "ms": null
+    },
+    {
+      "app": "righand",
+      "test": "webhook rejects unsigned",
+      "status": "PASS",
+      "detail": "HTTP 400 (signature required)",
+      "ms": 765
+    },
+    {
+      "app": "righand",
+      "test": "load 30x10",
+      "status": "PASS",
+      "detail": "ok 30/30, p50 875ms, p95 1047ms",
+      "ms": null
+    },
+    {
+      "app": "righand",
+      "test": "stability x6",
+      "status": "PASS",
+      "detail": "6/6 healthy",
+      "ms": null
+    },
+    {
+      "app": "righand",
+      "test": "security headers (advisory)",
+      "status": "WARN",
+      "detail": "missing strict-transport-security",
+      "ms": null
+    },
+    {
+      "app": "pc-checker-extreme",
+      "test": "dns",
+      "status": "PASS",
+      "detail": "pc-checker-extreme-production.up.railway.app -> 153.52.255.109 (doh-fallback)",
+      "ms": null
+    },
+    {
+      "app": "pc-checker-extreme",
+      "test": "tls",
+      "status": "PASS",
+      "detail": "valid, 83 days left",
+      "ms": null
+    },
+    {
+      "app": "pc-checker-extreme",
+      "test": "http->https",
+      "status": "PASS",
+      "detail": "status 301",
+      "ms": null
+    },
+    {
+      "app": "pc-checker-extreme",
+      "test": "health",
+      "status": "PASS",
+      "detail": "HTTP 200, '{\"status\": \"ok\", \"db\": true, \"app\": \"PC Checker Extreme\"}'",
+      "ms": 640
+    },
+    {
+      "app": "pc-checker-extreme",
+      "test": "landing page",
+      "status": "PASS",
+      "detail": "'PC Checker Extreme \u2014 Landing'",
+      "ms": 891
+    },
+    {
+      "app": "pc-checker-extreme",
+      "test": "unknown path -> 404",
+      "status": "PASS",
+      "detail": "HTTP 404, no stack trace",
+      "ms": null
+    },
+    {
+      "app": "pc-checker-extreme",
+      "test": "webhook rejects unsigned",
+      "status": "PASS",
+      "detail": "HTTP 400 (signature required)",
+      "ms": 718
+    },
+    {
+      "app": "pc-checker-extreme",
+      "test": "load 30x10",
+      "status": "PASS",
+      "detail": "ok 30/30, p50 852ms, p95 1000ms",
+      "ms": null
+    },
+    {
+      "app": "pc-checker-extreme",
+      "test": "stability x6",
+      "status": "PASS",
+      "detail": "6/6 healthy",
+      "ms": null
+    },
+    {
+      "app": "pc-checker-extreme",
+      "test": "security headers (advisory)",
+      "status": "WARN",
+      "detail": "missing strict-transport-security",
+      "ms": null
+    },
+    {
+      "app": "dbops-control-center",
+      "test": "dns",
+      "status": "PASS",
+      "detail": "dbops.gilliomfrontlinedigital.com -> 153.52.255.88 (system)",
+      "ms": null
+    },
+    {
+      "app": "dbops-control-center",
+      "test": "tls",
+      "status": "PASS",
+      "detail": "valid, 89 days left",
+      "ms": null
+    },
+    {
+      "app": "dbops-control-center",
+      "test": "http->https",
+      "status": "PASS",
+      "detail": "status 301",
+      "ms": null
+    },
+    {
+      "app": "dbops-control-center",
+      "test": "health",
+      "status": "PASS",
+      "detail": "HTTP 200, '{\"status\":\"ok\",\"database\":\"reachable\",\"postgres_version\":\"Po'",
+      "ms": 641
+    },
+    {
+      "app": "dbops-control-center",
+      "test": "landing page",
+      "status": "PASS",
+      "detail": "'DBOps Control Center | Database Operations Platform'",
+      "ms": 1687
+    },
+    {
+      "app": "dbops-control-center",
+      "test": "unknown path -> 404",
+      "status": "PASS",
+      "detail": "HTTP 200, no stack trace",
+      "ms": null
+    },
+    {
+      "app": "dbops-control-center",
+      "test": "webhook rejects unsigned",
+      "status": "PASS",
+      "detail": "HTTP 400 (signature required)",
+      "ms": 828
+    },
+    {
+      "app": "dbops-control-center",
+      "test": "load 30x10",
+      "status": "PASS",
+      "detail": "ok 30/30, p50 641ms, p95 812ms",
+      "ms": null
+    },
+    {
+      "app": "dbops-control-center",
+      "test": "stability x6",
+      "status": "PASS",
+      "detail": "6/6 healthy",
+      "ms": null
+    },
+    {
+      "app": "dbops-control-center",
+      "test": "security headers (advisory)",
+      "status": "WARN",
+      "detail": "missing strict-transport-security, x-content-type-options",
+      "ms": null
+    },
+    {
+      "app": "specwright",
+      "test": "dns",
+      "status": "PASS",
+      "detail": "specwright-api-production.up.railway.app -> 153.52.255.26 (doh-fallback)",
+      "ms": null
+    },
+    {
+      "app": "specwright",
+      "test": "tls",
+      "status": "PASS",
+      "detail": "valid, 83 days left",
+      "ms": null
+    },
+    {
+      "app": "specwright",
+      "test": "http->https",
+      "status": "PASS",
+      "detail": "status 301",
+      "ms": null
+    },
+    {
+      "app": "specwright",
+      "test": "health",
+      "status": "PASS",
+      "detail": "HTTP 200, '{\"status\":\"ok\",\"product\":\"Specwright\"}'",
+      "ms": 718
+    },
+    {
+      "app": "specwright",
+      "test": "landing page",
+      "status": "PASS",
+      "detail": "'Specwright API'",
+      "ms": 985
+    },
+    {
+      "app": "specwright",
+      "test": "unknown path -> 404",
+      "status": "PASS",
+      "detail": "HTTP 404, no stack trace",
+      "ms": null
+    },
+    {
+      "app": "specwright",
+      "test": "webhook rejects unsigned",
+      "status": "PASS",
+      "detail": "HTTP 400 (signature required)",
+      "ms": 719
+    },
+    {
+      "app": "specwright",
+      "test": "load 30x10",
+      "status": "PASS",
+      "detail": "ok 30/30, p50 906ms, p95 1437ms",
+      "ms": null
+    },
+    {
+      "app": "specwright",
+      "test": "stability x6",
+      "status": "PASS",
+      "detail": "6/6 healthy",
+      "ms": null
+    },
+    {
+      "app": "specwright",
+      "test": "security headers (advisory)",
+      "status": "WARN",
+      "detail": "missing strict-transport-security, x-content-type-options",
+      "ms": null
+    },
+    {
+      "app": "enpowercommand",
+      "test": "dns",
+      "status": "PASS",
+      "detail": "enpowercommand-production.up.railway.app -> 153.52.255.48 (doh-fallback)",
+      "ms": null
+    },
+    {
+      "app": "enpowercommand",
+      "test": "tls",
+      "status": "PASS",
+      "detail": "valid, 83 days left",
+      "ms": null
+    },
+    {
+      "app": "enpowercommand",
+      "test": "http->https",
+      "status": "PASS",
+      "detail": "status 301",
+      "ms": null
+    },
+    {
+      "app": "enpowercommand",
+      "test": "health",
+      "status": "PASS",
+      "detail": "HTTP 200, '{\"ok\":true,\"service\":\"enpower-command\",\"db\":true,\"ai\":true,\"'",
+      "ms": 734
+    },
+    {
+      "app": "enpowercommand",
+      "test": "landing page",
+      "status": "PASS",
+      "detail": "'EnPower Command'",
+      "ms": 2032
+    },
+    {
+      "app": "enpowercommand",
+      "test": "unknown path -> 404",
+      "status": "PASS",
+      "detail": "HTTP 200, no stack trace",
+      "ms": null
+    },
+    {
+      "app": "enpowercommand",
+      "test": "webhook rejects unsigned",
+      "status": "PASS",
+      "detail": "HTTP 400 (signature required)",
+      "ms": 1078
+    },
+    {
+      "app": "enpowercommand",
+      "test": "load 30x10",
+      "status": "PASS",
+      "detail": "ok 30/30, p50 906ms, p95 1750ms",
+      "ms": null
+    },
+    {
+      "app": "enpowercommand",
+      "test": "stability x6",
+      "status": "PASS",
+      "detail": "6/6 healthy",
+      "ms": null
+    },
+    {
+      "app": "enpowercommand",
+      "test": "security headers (advisory)",
+      "status": "WARN",
+      "detail": "missing strict-transport-security, x-content-type-options",
+      "ms": null
+    },
+    {
+      "app": "digital-sales-automation-center",
+      "test": "dns",
+      "status": "PASS",
+      "detail": "digital-sales-automation-center-production.up.railway.app -> 153.52.255.91 (doh-fallback)",
+      "ms": null
+    },
+    {
+      "app": "digital-sales-automation-center",
+      "test": "tls",
+      "status": "PASS",
+      "detail": "valid, 83 days left",
+      "ms": null
+    },
+    {
+      "app": "digital-sales-automation-center",
+      "test": "http->https",
+      "status": "PASS",
+      "detail": "status 301",
+      "ms": null
+    },
+    {
+      "app": "digital-sales-automation-center",
+      "test": "health",
+      "status": "PASS",
+      "detail": "HTTP 200, '{\"ok\": true, \"service\": \"digital-sales-automation-center\"}'",
+      "ms": 1922
+    },
+    {
+      "app": "digital-sales-automation-center",
+      "test": "landing page",
+      "status": "PASS",
+      "detail": "'Digital Sales Automation Center | Dashboard'",
+      "ms": 750
+    },
+    {
+      "app": "digital-sales-automation-center",
+      "test": "unknown path -> 404",
+      "status": "PASS",
+      "detail": "HTTP 200, no stack trace",
+      "ms": null
+    },
+    {
+      "app": "digital-sales-automation-center",
+      "test": "webhook rejects unsigned",
+      "status": "SKIP",
+      "detail": "app takes no Stripe webhooks",
+      "ms": null
+    },
+    {
+      "app": "digital-sales-automation-center",
+      "test": "load 30x10",
+      "status": "PASS",
+      "detail": "ok 30/30, p50 969ms, p95 1282ms",
+      "ms": null
+    },
+    {
+      "app": "digital-sales-automation-center",
+      "test": "stability x6",
+      "status": "PASS",
+      "detail": "6/6 healthy",
+      "ms": null
+    },
+    {
+      "app": "digital-sales-automation-center",
+      "test": "security headers (advisory)",
+      "status": "WARN",
+      "detail": "missing strict-transport-security",
+      "ms": null
+    },
+    {
+      "app": "ai-memory-engine",
+      "test": "dns",
+      "status": "PASS",
+      "detail": "ai-memory-engine-production.up.railway.app -> 153.52.255.74 (doh-fallback)",
+      "ms": null
+    },
+    {
+      "app": "ai-memory-engine",
+      "test": "tls",
+      "status": "PASS",
+      "detail": "valid, 83 days left",
+      "ms": null
+    },
+    {
+      "app": "ai-memory-engine",
+      "test": "http->https",
+      "status": "PASS",
+      "detail": "status 301",
+      "ms": null
+    },
+    {
+      "app": "ai-memory-engine",
+      "test": "health",
+      "status": "PASS",
+      "detail": "HTTP 200, '{\"status\":\"ok\",\"memories\":0,\"auth\":true}'",
+      "ms": 719
+    },
+    {
+      "app": "ai-memory-engine",
+      "test": "landing page",
+      "status": "PASS",
+      "detail": "'AI Memory Engine'",
+      "ms": 734
+    },
+    {
+      "app": "ai-memory-engine",
+      "test": "unknown path -> 404",
+      "status": "PASS",
+      "detail": "HTTP 404, no stack trace",
+      "ms": null
+    },
+    {
+      "app": "ai-memory-engine",
+      "test": "webhook rejects unsigned",
+      "status": "SKIP",
+      "detail": "app takes no Stripe webhooks",
+      "ms": null
+    },
+    {
+      "app": "ai-memory-engine",
+      "test": "load 30x10",
+      "status": "PASS",
+      "detail": "ok 30/30, p50 1023ms, p95 1812ms",
+      "ms": null
+    },
+    {
+      "app": "ai-memory-engine",
+      "test": "stability x6",
+      "status": "PASS",
+      "detail": "6/6 healthy",
+      "ms": null
+    },
+    {
+      "app": "ai-memory-engine",
+      "test": "security headers (advisory)",
+      "status": "WARN",
+      "detail": "missing strict-transport-security, x-content-type-options",
+      "ms": null
+    },
+    {
+      "app": "frontlinedigital",
+      "test": "dns",
+      "status": "PASS",
+      "detail": "gilliomfrontlinedigital.com -> 153.52.255.19 (system)",
+      "ms": null
+    },
+    {
+      "app": "frontlinedigital",
+      "test": "tls",
+      "status": "PASS",
+      "detail": "valid, 49 days left",
+      "ms": null
+    },
+    {
+      "app": "frontlinedigital",
+      "test": "http->https",
+      "status": "PASS",
+      "detail": "status 301",
+      "ms": null
+    },
+    {
+      "app": "frontlinedigital",
+      "test": "health",
+      "status": "PASS",
+      "detail": "HTTP 200, '<!DOCTYPE html>\\n<html lang=\"en\">\\n  <head>\\n    <meta charset='",
+      "ms": 2078
+    },
+    {
+      "app": "frontlinedigital",
+      "test": "landing page",
+      "status": "PASS",
+      "detail": "'Gilliom Frontline Digital | Internal Tools & Ops Dashboards'",
+      "ms": 797
+    },
+    {
+      "app": "frontlinedigital",
+      "test": "unknown path -> 404",
+      "status": "PASS",
+      "detail": "HTTP 404, no stack trace",
+      "ms": null
+    },
+    {
+      "app": "frontlinedigital",
+      "test": "webhook rejects unsigned",
+      "status": "SKIP",
+      "detail": "app takes no Stripe webhooks",
+      "ms": null
+    },
+    {
+      "app": "frontlinedigital",
+      "test": "load 30x10",
+      "status": "PASS",
+      "detail": "ok 30/30, p50 820ms, p95 2063ms",
+      "ms": null
+    },
+    {
+      "app": "frontlinedigital",
+      "test": "stability x6",
+      "status": "PASS",
+      "detail": "6/6 healthy",
+      "ms": null
+    },
+    {
+      "app": "frontlinedigital",
+      "test": "security headers (advisory)",
+      "status": "WARN",
+      "detail": "missing strict-transport-security, x-content-type-options",
+      "ms": null
+    },
+    {
+      "app": "kistie-store",
+      "test": "shop shows products",
+      "status": "PASS",
+      "detail": "HTTP 200, ? items listed, 85 add-to-cart buttons",
+      "ms": 1344
+    },
+    {
+      "app": "dbops-control-center",
+      "test": "bad login rejected cleanly",
+      "status": "PASS",
+      "detail": "HTTP 422",
+      "ms": 2328
+    },
+    {
+      "app": "dbops-control-center",
+      "test": "web app + billing health",
+      "status": "PASS",
+      "detail": "web 200, billing 200 ok",
+      "ms": null
+    },
+    {
+      "app": "stripe-installer",
+      "test": "anonymous blocked /api/v1/projects/",
+      "status": "PASS",
+      "detail": "HTTP 401",
+      "ms": 1187
+    },
+    {
+      "app": "stripe-installer",
+      "test": "anonymous blocked /api/v1/portfolio-sweep/findings/",
+      "status": "PASS",
+      "detail": "HTTP 401",
+      "ms": 657
+    },
+    {
+      "app": "stripe-installer",
+      "test": "studio web /health/",
+      "status": "PASS",
+      "detail": "HTTP 200",
+      "ms": 1687
+    },
+    {
+      "app": "ai-memory-engine",
+      "test": "writes need auth",
+      "status": "PASS",
+      "detail": "HTTP 401",
+      "ms": 734
+    },
+    {
+      "app": "elite-fintech-systems",
+      "test": "public demo/web loads",
+      "status": "PASS",
+      "detail": "https://elite-fintech-web-production.up.railway.app/demo -> HTTP 200",
+      "ms": 907
+    },
+    {
+      "app": "agripay-logistics-ai",
+      "test": "public demo/web loads",
+      "status": "PASS",
+      "detail": "https://agripay-api-production.up.railway.app/demo -> HTTP 200",
+      "ms": 890
+    },
+    {
+      "app": "specwright",
+      "test": "public demo/web loads",
+      "status": "PASS",
+      "detail": "https://specwright-web-production.up.railway.app/ -> HTTP 200",
+      "ms": 1266
+    }
+  ]
+}

@@ -35,7 +35,7 @@ export default function SweepPanel() {
     load();
   }, []);
 
-  async function runSweep() {
+  async function runSweep(deep = false) {
     setBusy(true);
     setError("");
     setNotice("");
@@ -45,9 +45,9 @@ export default function SweepPanel() {
       await sweepApi.run("discover");
       const { slugs } = (await sweepApi.run("plan")) as { slugs: string[] };
       for (const [index, slug] of slugs.entries()) {
-        setProgress(`Checking ${slug} (${index + 1}/${slugs.length})…`);
+        setProgress(`${deep ? "Full check of" : "Checking"} ${slug} (${index + 1}/${slugs.length})…`);
         try {
-          await sweepApi.run("app", slug);
+          await sweepApi.run(deep ? "deep" : "app", slug);
         } catch {
           skipped.push(slug);
         }
@@ -96,9 +96,14 @@ export default function SweepPanel() {
             cannot fix safely waits here for your approval.
           </p>
         </div>
-        <button type="button" className="btn btn-secondary" onClick={runSweep} disabled={busy}>
-          {busy ? "Sweeping…" : "Run sweep now"}
-        </button>
+        <div className="card-header-row">
+          <button type="button" className="btn btn-secondary" onClick={() => runSweep(false)} disabled={busy}>
+            {busy ? "Sweeping…" : "Run sweep now"}
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={() => runSweep(true)} disabled={busy} title="Runs the full readiness check, including Stripe, for every app">
+            Full check
+          </button>
+        </div>
       </div>
 
       {progress && <p className="muted" role="status">{progress}</p>}
