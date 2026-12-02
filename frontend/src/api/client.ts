@@ -324,6 +324,7 @@ export const stripeKeyApi = {
 
 export interface QualitySummary {
   connected: boolean;
+  source?: "studio" | "specwright";
   status: "ready" | "unavailable";
   message?: string;
   summary?: {
@@ -334,6 +335,8 @@ export interface QualitySummary {
     testCoverage: number | null;
     driftedThisWeek: number;
     needsAttention: number;
+    openFailures?: number;
+    openWarnings?: number;
   };
   projects?: Array<{ id: number; name: string; score?: number | null; framework?: string }>;
 }
@@ -385,6 +388,8 @@ export interface MigrationStatus {
 }
 
 export interface ProjectQualityHealth {
+  source?: "studio" | "specwright";
+  findings?: { fail: number; warn: number };
   linked: boolean;
   connected: boolean;
   status: "ready" | "unavailable" | "not_linked";

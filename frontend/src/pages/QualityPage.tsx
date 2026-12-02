@@ -28,25 +28,31 @@ export default function QualityPage() {
     return () => { active = false; };
   }, []);
 
-  const metrics = data?.connected && data.summary ? [
+  const studioMetrics = data?.connected && data.summary && data.source === "studio" ? [
+    { value: String(data.summary.averageScore ?? "—"), label: "Average readiness", detail: `${data.summary.scoredProjects} of ${data.summary.totalProjects} applications measured.` },
+    { value: String(data.summary.openFailures ?? 0), label: "Open failures", detail: "Unresolved failures from the portfolio sweep." },
+    { value: String(data.summary.openWarnings ?? 0), label: "Open warnings", detail: "Advisory findings waiting for review." },
+    { value: String(data.summary.needsAttention), label: "Needs attention", detail: "Unmeasured, below 75, or with an open failure." },
+  ] : null;
+  const metrics = studioMetrics ?? (data?.connected && data.summary ? [
     { value: String(data.summary.averageScore ?? "—"), label: "Average score", detail: `${data.summary.scoredProjects} of ${data.summary.totalProjects} projects scored.` },
     { value: `${data.summary.documentationCoverage ?? "—"}%`, label: "Documentation", detail: "Average documented route coverage." },
     { value: `${data.summary.testCoverage ?? "—"}%`, label: "Test coverage", detail: "Average API test coverage." },
     { value: String(data.summary.needsAttention), label: "Needs attention", detail: `${data.summary.driftedThisWeek} drifted this week.` },
-  ] : capabilities;
+  ] : capabilities);
 
   return (
     <div className="quality-page">
       <header className="page-header quality-header">
         <div>
-          <p className="studio-kicker">SPECWRIGHT INTELLIGENCE</p>
+          <p className="studio-kicker">QUALITY INTELLIGENCE</p>
           <h1>Quality & Specifications</h1>
           <p className="quality-intro">Understand whether each application is documented, tested, synchronized, and safe to ship.</p>
         </div>
         <Link className="btn btn-primary" to="/workflows">Prepare for Production</Link>
       </header>
       <div className={`quality-connection ${data?.connected ? "connected" : ""}`}>
-        <span className="studio-signal-dot"/><strong>{data === null ? "Checking Specwright connection…" : data.connected ? "Live quality data connected" : "Quality adapter ready to connect"}</strong>
+        <span className="studio-signal-dot"/><strong>{data === null ? "Checking quality evidence…" : data.source === "studio" ? "Studio quality evidence: measured readiness and portfolio sweep" : data.connected ? "Live quality data connected" : "Quality evidence unavailable"}</strong>
         {data?.message && <span>{data.message}</span>}
       </div>
       <div className="quality-metrics">

@@ -5,7 +5,7 @@ import { projectsApi, qualityApi, vaultApi, type MigrationStatus, type Project, 
 const steps = [
   { title: "Add your applications", detail: "Register each real application folder or Git repository. The Studio never discovers every folder automatically.", action: "Open Projects", to: "/projects" },
   { title: "Confirm project settings", detail: "Set the real local path, Git URL, production URL, organization, and active environment for each application.", action: "Choose a project", to: "/projects" },
-  { title: "Connect Specwright", detail: "Start or configure the Specwright API, then link each Studio project to its matching Specwright project ID.", action: "Open Quality", to: "/quality" },
+  { title: "Measure quality", detail: "Run a Full check on the Operations page. The Studio scores every application from its own measured readiness and portfolio sweep findings.", action: "Open Operations", to: "/operations" },
   { title: "Set up the secure vault", detail: "Open a project, unlock its vault, and add required keys such as Stripe and Railway credentials. Secret values are never displayed again.", action: "Open Projects", to: "/projects" },
   { title: "Verify Stripe safely", detail: "Use Verify keys before provisioning anything. Then review products, prices, webhook URL, and billing configuration for that specific application.", action: "Review billing", to: "/billing" },
   { title: "Run readiness checks", detail: "Run repository scanning, diagnostics, CI gates, and readiness. Fix warnings before any production operation.", action: "Open workflow", to: "/workflows" },
@@ -14,8 +14,6 @@ const steps = [
 ] as const;
 
 const remaining = [
-  "Confirm any remaining Specwright project links that were not present in the imported source data.",
-  "Create Specwright records and links for projects that have not yet been scanned there.",
   "Assign migrated projects to the correct agency organization after you choose the ownership model.",
   "Validate products, prices, webhooks, domains, and production URLs per application.",
   "Create separate Studio staging services and database before any production cutover.",
@@ -60,8 +58,8 @@ function phaseRoadmap(migration: MigrationStatus | null, projects: Project[], qu
       title: "Phase 5 — Quality and workflow evidence",
       state: qualityLinked ? "ready" as PhaseState : "remaining" as PhaseState,
       detail: qualityLinked
-        ? `${migration?.qualityLinks ?? 0} project links are connected to Specwright/fallback quality data. Continue linking projects that need scan history.`
-        : "Link projects to Specwright and run quality scans before treating readiness scores as production evidence.",
+        ? "Quality is scored by the Studio from measured readiness and open portfolio sweep findings."
+        : "Run a Full check on the Operations page so every application has a measured readiness score.",
     },
     {
       title: "Phase 6 — Agency, production, and cutover",
@@ -98,7 +96,7 @@ export default function GuidePage() {
           <div><strong>{projects.length}</strong><span>local projects</span></div>
           <div><strong>{configured}</strong><span>paths + URLs set</span></div>
           <div><strong>{stripeReady}/{projects.length}</strong><span>Stripe vault ready</span></div>
-          <div><strong>{quality?.connected ? "Live" : "Offline"}</strong><span>Specwright</span></div>
+          <div><strong>{quality?.connected ? "Live" : "Offline"}</strong><span>Quality evidence</span></div>
         </div>
       </header>
 
