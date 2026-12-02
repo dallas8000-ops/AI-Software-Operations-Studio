@@ -79,7 +79,7 @@ class MigrationStatusView(APIView):
                     "name": project.name,
                     "keyNames": sorted(keys),
                     "stripeExempt": is_stripe_exempt_slug(project.slug),
-                    "syncNeeded": bool(keys),
+                    "syncNeeded": any(not key.startswith("RAILWAY_") for key in keys),  # Railway IDs map the target and are never pushed
                     "hasToken": has_token,
                     "hasProjectId": project_id,
                     "hasServiceId": service_id,
