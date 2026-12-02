@@ -144,7 +144,12 @@ def _verify_stripe() -> dict[str, Any]:
     import stripe
 
     stripe.api_key = settings.STRIPE_SECRET_KEY
-    account = stripe.Account.retrieve()
+    stripe.Balance.retrieve()
+    from apps.stripe_core.account_info import retrieve_account_if_permitted
+
+    account = retrieve_account_if_permitted()
+    if account is None:
+        return {"message": "Stripe OK — key accepted (restricted key, account details not readable)."}
     return {"message": f"Stripe OK — account {account.get('id', '')}.", "accountId": account.get("id")}
 
 

@@ -14,6 +14,7 @@ from typing import Any
 import stripe
 
 from apps.projects.models import Project
+from apps.stripe_core.account_info import retrieve_account_if_permitted
 from apps.stripe_core.portfolio_paths import portfolio_registry_path, portfolio_reports_dir
 from apps.stripe_core.portfolio_registry import PortfolioApp, find_app_by_webhook_url, load_registry
 from apps.stripe_core.provision import ProvisionConfig, provision_catalog
@@ -140,12 +141,13 @@ def _probe_health(app: PortfolioApp) -> EndpointProbe | None:
 
 def _account_summary(secret_key: str) -> dict[str, Any]:
     stripe.api_key = secret_key
-    account = stripe.Account.retrieve()
+    stripe.Balance.retrieve()
+    account = retrieve_account_if_permitted()
     mode = "live" if secret_key.startswith(("sk_live_", "rk_live_")) else "test"
     return {
-        "accountId": account.id,
+        "accountId": account.id if account else None,
         "mode": mode,
-        "country": getattr(account, "country", None),
+        "country": getattr(account, "country", None) if account else None,
         "dashboardWebhooks": STRIPE_WEBHOOKS_URL if mode == "live" else "https://dashboard.stripe.com/test/webhooks",
         "dashboardKeys": STRIPE_LIVE_KEYS_URL if mode == "live" else STRIPE_TEST_KEYS_URL,
     }

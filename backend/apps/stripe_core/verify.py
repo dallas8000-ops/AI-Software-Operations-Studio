@@ -8,6 +8,8 @@ from typing import Literal
 
 import stripe
 
+from apps.stripe_core.account_info import retrieve_account_if_permitted
+
 Mode = Literal["test", "live", "unknown"]
 
 
@@ -54,6 +56,21 @@ def _detect_mode(key: str) -> Mode:
     return "unknown"
 
 
+def _fill_account(result: VerificationResult, account) -> None:
+    result.account_id = account.id
+    bp = getattr(account, "business_profile", None)
+    settings = getattr(account, "settings", None)
+    dashboard = getattr(settings, "dashboard", None) if settings else None
+    result.account_name = (
+        (getattr(bp, "name", None) if bp else None)
+        or (getattr(dashboard, "display_name", None) if dashboard else None)
+        or account.id
+    )
+    result.country = getattr(account, "country", None)
+    caps = getattr(account, "capabilities", None)
+    result.billing_enabled = getattr(caps, "card_payments", None) == "active" if caps else None
+
+
 def verify_stripe_keys(secret_key: str | None, publishable_key: str | None) -> VerificationResult:
     result = VerificationResult(
         secret_key=KeyCheck(False, _detect_mode(secret_key or ""), "Not configured"),
@@ -70,24 +87,12 @@ def verify_stripe_keys(secret_key: str | None, publishable_key: str | None) -> V
 
     try:
         stripe.api_key = secret_key
-        Balance = stripe.Balance
-        Account = stripe.Account
-        Balance.retrieve()
-        account = Account.retrieve()
+        stripe.Balance.retrieve()
+        account = retrieve_account_if_permitted()
         result.secret_key.valid = True
         result.secret_key.message = f"Valid ({result.secret_key.mode} mode, balance available)"
-        result.account_id = account.id
-        bp = getattr(account, "business_profile", None)
-        settings = getattr(account, "settings", None)
-        dashboard = getattr(settings, "dashboard", None) if settings else None
-        result.account_name = (
-            (getattr(bp, "name", None) if bp else None)
-            or (getattr(dashboard, "display_name", None) if dashboard else None)
-            or account.id
-        )
-        result.country = getattr(account, "country", None)
-        caps = getattr(account, "capabilities", None)
-        result.billing_enabled = getattr(caps, "card_payments", None) == "active" if caps else None
+        if account is not None:
+            _fill_account(result, account)
     except stripe.StripeError as exc:
         result.secret_key.message = str(getattr(exc, "user_message", None) or exc)
     except Exception as exc:

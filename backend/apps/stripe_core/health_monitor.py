@@ -111,13 +111,17 @@ def _check_stripe_api_health(project: Project) -> HealthMetric:
             )
 
         import stripe
+
+        from apps.stripe_core.account_info import retrieve_account_if_permitted
+
         stripe.api_key = secret
-        account = stripe.Account.retrieve()
+        stripe.Balance.retrieve()
+        account = retrieve_account_if_permitted()
 
         return HealthMetric(
             name="stripe_api_connectivity",
             status="healthy",
-            value={"accountId": account.id, "country": account.country},
+            value={"accountId": account.id, "country": account.country} if account else {"restrictedKey": True},
             threshold={},
             message="Stripe API accessible",
             timestamp=datetime.now(timezone.utc).isoformat(),
