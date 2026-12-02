@@ -117,6 +117,9 @@ class QualityProjectLinkTests(APITestCase):
 
         Project.objects.create(owner=self.user, name="Old App", archived_at=timezone.now())
         exempt = Project.objects.create(owner=self.user, name="Marketing", slug="frontlinedigital")
+        from apps.vault.models import VaultSecret
+
+        VaultSecret.objects.create(project=exempt, key_name="RAILWAY_PROJECT_ID", encrypted_value="x", iv="x", auth_tag="x")
         response = self.client.get("/api/v1/studio/migration-status/", secure=True)
         self.assertEqual(response.data["projects"], 2)
         self.assertEqual(response.data["archivedProjects"], 1)
